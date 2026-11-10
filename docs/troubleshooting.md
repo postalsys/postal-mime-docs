@@ -118,6 +118,8 @@ for (const header of email.headers) {
 
 The display name holds an encoded word that decodes to something like `Name <name@example.com>`. postal-mime reads addresses only from the raw header (since 4.1.1), so such text stays in `name`. See [Encoded display names](./api/address-parser#encoded-display-names).
 
+Since 4.2.1 an address that holds a control character, such as `ceo@exam\x01ple.com`, also gives an empty `address`, because the address with the character dropped is not the one the sender's domain could have authenticated. See [Address extraction safeguards](./guides/security#address-extraction-safeguards).
+
 ### `addressParser()` returns a group without `address`
 
 An entry like `Team: a@example.com, b@example.com;` is a group. Read its members from `group`, or pass `{ flatten: true }` to get mailboxes only. See [addressParser()](./api/address-parser#groups).

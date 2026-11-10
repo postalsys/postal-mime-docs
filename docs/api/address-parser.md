@@ -127,6 +127,9 @@ Groups are never nested in the result. RFC 5322 does not allow a group inside a 
 | `'"user@evil.com"@good.com'` | `[{ address: '"user@evil.com"@good.com', name: '' }]` | A quoted local part keeps its quotes, so the address has one `@` outside quotes to split the domain at |
 | `'user@[IPv6:2001:db8::1]'` | `[{ address: 'user@[IPv6:2001:db8::1]', name: '' }]` | Domain literals are kept intact |
 | `'Name <user@example.com(x)evil.com>'` | `[{ address: 'user@example.com', name: 'Name evil.com' }]` | A comment ends the domain; the text after it is not joined to the address |
+| `'ceo@victim.example .other.example'` | `[{ address: 'ceo@victim.example.other.example', name: '' }]` | Whitespace or a comment beside a dot of the domain is folding whitespace (since 4.2.1) |
+| `'ceo@victim.example other.example'` | `[{ address: 'ceo@victim.example', name: 'other.example' }]` | Whitespace that is not beside a dot ends the domain |
+| `'CEO <ceo@exam\x01ple.com>'` | `[{ address: '', name: 'CEO' }]` | An address holding a control character has no address (since 4.2.1) |
 | `'<user@example.com foo>'` | `[{ address: 'user@example.com', name: 'foo' }]` | Text inside the angle brackets that is not the mailbox becomes display text |
 
 The [Security guide](../guides/security#address-extraction-safeguards) explains why these cases are resolved the way they are.
